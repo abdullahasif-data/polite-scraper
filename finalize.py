@@ -1,5 +1,6 @@
 """Run once on your machine: python finalize.py <github-repo-url> <your-git-email>"""
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -53,11 +54,12 @@ def main():
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     readme = fill(fill(fill(readme, "ROBOTS", robots), "REPORT", clean_md), "DEMO", demo_md)
-    readme = readme.replace("REPO_URL", repo)
+    readme = readme.replace("REPO_URL", repo).replace("cd polite-scraper", "cd " + repo.split("/")[-1].removesuffix(".git"))
     (ROOT / "README.md").write_text(readme, encoding="utf-8")
     sh("git", "add", "-A")
     sh("git", "commit", "-m", "Stage 6: add real run evidence")
     # Put your real email on the earlier commits (names and dates are unchanged).
+    os.environ["FILTER_BRANCH_SQUELCH_WARNING"] = "1"
     sh("git", "filter-branch", "-f", "--env-filter",
        f"export GIT_AUTHOR_EMAIL='{email.replace(chr(39), '')}'; "
        f"export GIT_COMMITTER_EMAIL='{email.replace(chr(39), '')}'", "HEAD")
