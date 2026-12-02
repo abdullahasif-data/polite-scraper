@@ -6,7 +6,7 @@
 - **How much:** the first 3 catalogue pages only (60 book pages).
 - **Data:** title, URL, price, availability, rating, description, source page, fetch time.
 - **Why appropriate:** it is fictional catalogue data on a site published for this purpose, with no personal data.
-- **robots.txt:** <!--ROBOTS-->not checked yet (run `finalize.py`)<!--/ROBOTS-->
+- **robots.txt:** <!--ROBOTS-->requested once, HTTP 404: no robots file found. A missing file is not permission, it is just a missing file.<!--/ROBOTS-->
 
 I will not reuse this code on another site without checking its rules and terms first.
 
@@ -14,7 +14,7 @@ I will not reuse this code on another site without checking its rules and terms 
 Lane: Python 3.10+ with Requests, Beautiful Soup and Pydantic.
 
 ```bash
-git clone REPO_URL && cd polite-scraper
+git clone https://github.com/abdullahasif-data/polite-scraper && cd polite-scraper
 pip install -r requirements.txt
 python src/main.py
 ```
@@ -47,10 +47,45 @@ Results are written to `output/`: `books.json`, `errors.json`, `run-report.json`
 - **Cache:** pages are saved in `cache/` and reused
 
 ## Run report (real run, empty cache)
-<!--REPORT-->pending<!--/REPORT-->
+<!--REPORT-->
+```json
+{
+  "started_at": "2026-12-02T16:11:00Z",
+  "duration_seconds": 68.08,
+  "catalogue_pages": 3,
+  "discovered": 60,
+  "pages_fetched": 63,
+  "cache_hits": 0,
+  "valid_records": 60,
+  "invalid_records": 0,
+  "failed_pages": 0,
+  "failures": []
+}
+```
+<!--/REPORT-->
 
 ### With one made-up URL
-<!--DEMO-->pending<!--/DEMO-->
+<!--DEMO-->
+```json
+{
+  "started_at": "2026-12-02T16:12:09Z",
+  "duration_seconds": 5.9,
+  "catalogue_pages": 3,
+  "discovered": 60,
+  "pages_fetched": 0,
+  "cache_hits": 63,
+  "valid_records": 60,
+  "invalid_records": 0,
+  "failed_pages": 1,
+  "failures": [
+    {
+      "url": "https://books.toscrape.com/catalogue/this-book-does-not-exist_0/index.html",
+      "reason": "HTTP 404"
+    }
+  ]
+}
+```
+<!--/DEMO-->
 
 ## Why no browser
 The data is already in the HTML the server sends, so a browser would only add cost.

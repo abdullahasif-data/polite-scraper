@@ -1,1 +1,1 @@
-https://github.com/REPLACE-ME/polite-scraper
+https://github.com/abdullahasif-data/polite-scraper
