@@ -9,3 +9,54 @@
 - **robots.txt:** <!--ROBOTS-->not checked yet (run `finalize.py`)<!--/ROBOTS-->
 
 I will not reuse this code on another site without checking its rules and terms first.
+
+## Run it
+Lane: Python 3.10+ with Requests, Beautiful Soup and Pydantic.
+
+```bash
+git clone REPO_URL && cd polite-scraper
+pip install -r requirements.txt
+python src/main.py
+```
+
+Results are written to `output/`: `books.json`, `errors.json`, `run-report.json`.
+
+- Broken-page demo: `python src/main.py --inject-bad-url` (writes to `output/failure-demo/`)
+- Tests, offline: `python -m unittest discover tests`
+- Fetch fresh pages: delete `cache/`
+
+## Record schema
+| Field | Type | Required |
+|---|---|---|
+| title | non-empty string | yes |
+| product_url | https URL, the record's identity | yes |
+| price_text | string | yes |
+| price_gbp | number ≥ 0 | yes |
+| availability_text | string | yes |
+| rating_text | One to Five | yes |
+| description | string or null | no |
+| source_page | https URL | yes |
+| fetched_at | UTC timestamp, `YYYY-MM-DDTHH:MM:SSZ` | yes |
+
+## Politeness rules
+- **User-agent:** `FlyRankInternship-A9/1.0 (+<repo link from repo_url.txt>)`
+- **Delay:** at least 600 ms between real requests
+- **Timeout:** 10 seconds
+- **Status:** only 200 is parsed and cached
+- **Retry:** once, for timeouts, connection errors and 5xx; never for 403 or 404
+- **Cache:** pages are saved in `cache/` and reused
+
+## Run report (real run, empty cache)
+<!--REPORT-->pending<!--/REPORT-->
+
+### With one made-up URL
+<!--DEMO-->pending<!--/DEMO-->
+
+## Why no browser
+The data is already in the HTML the server sends, so a browser would only add cost.
+
+## Ethics
+Use an official API when one exists. Never bypass logins, paywalls or blocks. Collect only what you need.
+
+## Limitation
+The cache never expires, so prices and availability can be stale until `cache/` is deleted.
